@@ -11,30 +11,32 @@ Web sencilla ES/EN para ayudar a trabajar en superyates. Objetivos:
 | Carpeta | Qué es |
 |---|---|
 | `site/` | Web estática (HTML + CSS + JS, sin build). `/` español, `/en/` inglés. |
-| `functions/api/` | Funciones serverless de Cloudflare Pages: `subscribe.js` (guía/newsletter) y `cv.js` (CVs). |
-| `lib/brevo.js` | Código compartido para la API de Brevo. |
+| `netlify/functions/` | Funciones serverless de Netlify: `subscribe.js` (`/api/subscribe`, guía/newsletter) y `cv.js` (`/api/cv`, CVs). |
+| `lib/brevo.js`, `lib/config.js` | Código compartido para la API de Brevo y valores no secretos (IDs de listas y plantillas, remitente, email de avisos de CV). |
 | `newsletter/` | Textos de la secuencia de bienvenida (ES/EN) para montar en Brevo. |
 
-## Despliegue en Cloudflare Pages
+## Despliegue en Netlify
 
-- Proyecto conectado a este repo, rama de producción `main`.
-- Framework preset: *None*. Build command: vacío. Build output directory: `site`.
-- Variables no secretas (IDs de listas y plantillas de Brevo, remitente, email de avisos de CV) en `wrangler.toml`.
-- Secreto `BREVO_API_KEY`: en Cloudflare → Workers & Pages → capitanbrush → Settings → Variables and Secrets (tipo *Secret*, Production y Preview).
-- Dominio: `www.capitanbrush.com` en Custom domains. Los DNS siguen en GoDaddy (allí están el correo Zoho, Shopify y los subdominios del servidor): `www` es un CNAME a `capitanbrush.pages.dev` y `capitanbrush.com` redirige a `www` con el reenvío de GoDaddy.
+Se movió desde Cloudflare Pages en diciembre de 2026 porque los bloqueos de LaLiga a IPs de Cloudflare dejaban la web inaccesible desde España los días de partido.
+
+- Sitio conectado a este repo, rama de producción `main`. Configuración en `netlify.toml` (sin build, publica `site/`).
+- Secreto `BREVO_API_KEY`: en Netlify → Site configuration → Environment variables (marcado como secreto, scope Functions).
+- Los IDs de Brevo y los emails están en `lib/config.js`; una variable de entorno con el mismo nombre los sobrescribe.
+- Dominio: `www.capitanbrush.com`. Los DNS siguen en GoDaddy (allí están el correo Zoho, Shopify y los subdominios del servidor): `www` es un CNAME al subdominio `*.netlify.app` del sitio y `capitanbrush.com` redirige a `www` con el reenvío de GoDaddy.
 
 ## Brevo
 
 - Listas: Newsletter ES (#3), Newsletter EN (#5), Ingenieros CV web (#4).
 - Atributos de contacto (texto): `NOMBRE`, `APELLIDOS` (ya existían), `DEPARTMENT`, `LANGUAGE`, `SOURCE`, `ROLE`, `EXPERIENCE`, `COUNTRY`.
 - Plantillas de doble opt-in ES (#1) y EN (#2), con el enlace `{{ doubleoptin }}`; el HTML está en `newsletter/plantillas/`.
-- Automatizaciones: "contacto añadido a lista Newsletter ES/EN" → secuencia de `newsletter/`.
+- Plantillas de la secuencia: ES #3–#8 y EN #9–#14 (HTML en `newsletter/plantillas/secuencia-*.html`).
+- Automatizaciones activas: «Secuencia bienvenida ES» (#1, lista #3) y «Secuencia bienvenida EN» (#2, lista #5). Email inmediato y luego esperas de 2, 2, 3, 3 y 4 días (días 2, 4, 7, 10 y 14).
 - Dominio remitente `capitanbrush.com` autenticado (registros brevo-code, DKIM y DMARC en GoDaddy).
 
 ## Probar en local
 
 ```sh
-npx wrangler pages dev site   # sirve la web y las funciones en http://localhost:8788
+npx netlify-cli dev   # sirve la web y las funciones en http://localhost:8888
 ```
 
 La web antigua (Astro + Starlight) sigue en el historial de git, commit `5ff5fb6`.

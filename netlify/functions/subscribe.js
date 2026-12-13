@@ -1,7 +1,10 @@
-// POST /api/subscribe  ->  alta en el newsletter con doble opt-in (Brevo).
+// POST /api/subscribe  (Netlify Function)  ->  alta en el newsletter con doble opt-in (Brevo).
 import { json, clean, isEmail, subscribe } from "../../lib/brevo.js";
+import { loadEnv } from "../../lib/config.js";
 
-export async function onRequestPost({ request, env }) {
+export default async function handler(request) {
+  if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
+  const env = loadEnv(process.env);
   let form;
   try {
     form = await request.formData();
@@ -27,3 +30,5 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: "upstream" }, 502);
   }
 }
+
+export const config = { path: "/api/subscribe" };

@@ -8,7 +8,7 @@
       e.preventDefault();
       msg.className = "form-msg";
       var file = form.querySelector("input[type=file]");
-      if (file && file.files[0] && file.files[0].size > 5 * 1024 * 1024) {
+      if (file && file.files[0] && file.files[0].size > 4 * 1024 * 1024) {
         msg.textContent = form.dataset.msgSize;
         msg.className = "form-msg err";
         return;
