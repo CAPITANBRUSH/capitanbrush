@@ -72,10 +72,15 @@ export default async function handler(request) {
     });
 
     // Primero el doble opt-in (si lo pidió) y luego el alta en la lista de ingenieros.
+    // Si falla el alta en el newsletter, el CV ya se ha enviado: no lo damos por error.
     if (form.get("newsletter") === "yes") {
-      await subscribe(env, request, {
-        email: data.email, name: data.name.split(" ")[0], lang, department: "engineering", source: "web-cv",
-      });
+      try {
+        await subscribe(env, request, {
+          email: data.email, name: data.name.split(" ")[0], lang, department: "engineering", source: "web-cv",
+        });
+      } catch (err) {
+        console.error(err);
+      }
     }
 
     await brevo(env, "/contacts", {
