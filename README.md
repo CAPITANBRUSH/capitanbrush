@@ -28,7 +28,8 @@ Web sencilla ES/EN para ayudar a trabajar en superyates. Objetivos:
 - Listas: Newsletter ES (#3), Newsletter EN (#5), Ingenieros CV web (#4).
 - Atributos de contacto (texto): `NOMBRE`, `APELLIDOS` (ya existían), `DEPARTMENT`, `LANGUAGE`, `SOURCE`, `ROLE`, `EXPERIENCE`, `COUNTRY`.
 - Plantillas de doble opt-in ES (#1) y EN (#2), con el enlace `{{ doubleoptin }}`; el HTML está en `newsletter/plantillas/`.
-- Automatizaciones: "contacto añadido a lista Newsletter ES/EN" → secuencia de `newsletter/`.
+- Plantillas de la secuencia: ES #3–#8 y EN #9–#14 (HTML en `newsletter/plantillas/secuencia-*.html`).
+- Automatizaciones activas: «Secuencia bienvenida ES» (#1, lista #3) y «Secuencia bienvenida EN» (#2, lista #5). Email inmediato y luego esperas de 2, 2, 3, 3 y 4 días (días 2, 4, 7, 10 y 14).
 - Dominio remitente `capitanbrush.com` autenticado (registros brevo-code, DKIM y DMARC en GoDaddy).
 
 ## Probar en local
