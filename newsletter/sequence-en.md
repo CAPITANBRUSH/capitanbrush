@@ -3,19 +3,17 @@
 Brevo automation: **trigger** "Contact added to list Newsletter EN" (fires when the double opt-in is confirmed).
 Sender: Hugo · Capitan Brush. Brevo variables: `{{ contact.NOMBRE }}`, `{{ contact.DEPARTMENT }}`.
 Mentoring link (Stripe): https://buy.stripe.com/eVq28tcs8c2n0zPbHA97G0f
-Note: the guide is in Spanish for now; say so in email 0 until there is an English version.
 
 ---
 
 ## Email 0 · Immediately · Guide delivery
 
 **Subject:** Your Basic Guide to working on superyachts ⚓
-**Preheader:** Certificates, CV, where to look and a Spanish/English glossary.
+**Preheader:** Certificates, CV, where to look and an English/Spanish glossary.
 
 Hi {{ contact.NOMBRE }},
 
-Here's your Basic Guide: **[Download the guide (PDF)](https://capitanbrush.com/descargas/guia-basica-73b9a497.pdf)**
-(It's in Spanish for now; the English version is on its way and you'll get it as soon as it's ready.)
+Here's your Basic Guide: **[Download the guide (PDF)](https://capitanbrush.com/descargas/basic-guide-61a0825d.pdf)**
 
 If you still have questions after reading it, I recommend a mentoring session. Just reply to this email for more info, no strings attached.
 
