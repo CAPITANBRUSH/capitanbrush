@@ -27,7 +27,7 @@ Web sencilla ES/EN para ayudar a trabajar en superyates. Objetivos:
 ## Brevo
 
 - Listas: Newsletter ES, Newsletter EN, Ingenieros (CV).
-- Atributos de contacto (texto): `DEPARTMENT`, `LANGUAGE`, `SOURCE`, `ROLE`, `EXPERIENCE`, `COUNTRY`.
+- Atributos de contacto (texto): `NOMBRE`, `APELLIDOS` (ya existían), `DEPARTMENT`, `LANGUAGE`, `SOURCE`, `ROLE`, `EXPERIENCE`, `COUNTRY`.
 - Plantillas de doble opt-in ES/EN (con el enlace `{{ doubleoptin }}`).
 - Automatizaciones: "contacto añadido a lista Newsletter ES/EN" → secuencia de `newsletter/`.
 - Dominio remitente `capitanbrush.com` autenticado (registros DKIM/DMARC en Cloudflare DNS).

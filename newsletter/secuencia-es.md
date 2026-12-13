@@ -1,7 +1,7 @@
 # Secuencia de bienvenida (ES)
 
 Automatización en Brevo: **disparador** "Contacto añadido a la lista Newsletter ES" (ocurre al confirmar el doble opt-in).
-Remitente: Hugo · Capitan Brush. Variables Brevo: `{{ contact.FIRSTNAME }}`, `{{ contact.DEPARTMENT }}`.
+Remitente: Hugo · Capitan Brush. Variables Brevo: `{{ contact.NOMBRE }}`, `{{ contact.DEPARTMENT }}`.
 Enlace de la mentoría (Stripe): https://buy.stripe.com/eVq28tcs8c2n0zPbHA97G0f
 
 Regla: si el contacto compra la mentoría, sale de la automatización (Stripe → Brevo, o quitarlo a mano de la lista).
@@ -13,7 +13,7 @@ Regla: si el contacto compra la mentoría, sale de la automatización (Stripe �
 **Asunto:** Tu Guía Básica para trabajar en superyates ⚓
 **Preheader:** Dentro: certificados, CV, dónde buscar y glosario español/inglés.
 
-Hola {{ contact.FIRSTNAME }},
+Hola {{ contact.NOMBRE }},
 
 Aquí tienes tu Guía Básica: **[Descargar la guía (PDF)](https://capitanbrush.com/descargas/guia-basica-73b9a497.pdf)**
 
@@ -43,7 +43,7 @@ Hugo
 **Asunto:** Por qué los superyates buscan ingenieros (y les cuesta encontrarlos)
 **Preheader:** Un yate de 50 m lleva dentro una pequeña central eléctrica.
 
-Hola {{ contact.FIRSTNAME }},
+Hola {{ contact.NOMBRE }},
 
 Mucha gente piensa en los superyates como hoteles flotantes. Lo son, pero debajo de la cubierta hay generadores, potabilizadoras, estabilizadores, aire acondicionado, redes satelitales, sistemas contra incendios y, cada vez más, propulsión híbrida.
 
@@ -68,7 +68,7 @@ Hugo
 **Asunto:** Los 3 errores que veo en casi todos los que buscan su primer yate
 **Preheader:** Y ninguno tiene que ver con la experiencia.
 
-Hola {{ contact.FIRSTNAME }},
+Hola {{ contact.NOMBRE }},
 
 Llevo tiempo revisando CVs y hablando con gente que quiere entrar en los yates. Casi siempre fallan en lo mismo:
 
@@ -89,7 +89,7 @@ Hugo
 **Asunto:** Olga es ingeniera. Hoy trabaja en un superyate.
 **Preheader:** 1 minuto de vídeo que vale más que cualquier email mío.
 
-Hola {{ contact.FIRSTNAME }},
+Hola {{ contact.NOMBRE }},
 
 Hoy no te voy a contar nada yo. Mejor escucha a quienes ya han dado el paso:
 
@@ -112,7 +112,7 @@ Hugo
 **Asunto:** Mentoría en grupo hasta que embarques: 59 €/mes
 **Preheader:** Grupos de 3-4 personas del mismo departamento. Cancelas cuando embarcas.
 
-¡Ahoy {{ contact.FIRSTNAME }}!
+¡Ahoy {{ contact.NOMBRE }}!
 
 He abierto un grupo para hacer mentorías online, de seguimiento hasta que embarquéis: grupos reducidos (3-4 personas máximo, del mismo departamento), por 59 €/mes, y eligiendo temas concretos. Por ejemplo:
 
@@ -139,7 +139,7 @@ Hugo
 **Asunto:** ¿Te ayudo a embarcar esta temporada?
 **Preheader:** Formamos los grupos de mentoría a principio de cada mes.
 
-Hola {{ contact.FIRSTNAME }},
+Hola {{ contact.NOMBRE }},
 
 Te escribo por última vez sobre la mentoría (después solo recibirás el newsletter normal con consejos).
 

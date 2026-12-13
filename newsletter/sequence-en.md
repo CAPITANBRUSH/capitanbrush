@@ -1,7 +1,7 @@
 # Welcome sequence (EN)
 
 Brevo automation: **trigger** "Contact added to list Newsletter EN" (fires when the double opt-in is confirmed).
-Sender: Hugo · Capitan Brush. Brevo variables: `{{ contact.FIRSTNAME }}`, `{{ contact.DEPARTMENT }}`.
+Sender: Hugo · Capitan Brush. Brevo variables: `{{ contact.NOMBRE }}`, `{{ contact.DEPARTMENT }}`.
 Mentoring link (Stripe): https://buy.stripe.com/eVq28tcs8c2n0zPbHA97G0f
 Note: the guide is in Spanish for now; say so in email 0 until there is an English version.
 
@@ -12,7 +12,7 @@ Note: the guide is in Spanish for now; say so in email 0 until there is an Engli
 **Subject:** Your Basic Guide to working on superyachts ⚓
 **Preheader:** Certificates, CV, where to look and a Spanish/English glossary.
 
-Hi {{ contact.FIRSTNAME }},
+Hi {{ contact.NOMBRE }},
 
 Here's your Basic Guide: **[Download the guide (PDF)](https://capitanbrush.com/descargas/guia-basica-73b9a497.pdf)**
 (It's in Spanish for now; the English version is on its way and you'll get it as soon as it's ready.)
@@ -41,7 +41,7 @@ Hugo
 **Subject:** Why superyachts are looking for engineers (and struggle to find them)
 **Preheader:** A 50 m yacht carries a small power station inside.
 
-Hi {{ contact.FIRSTNAME }},
+Hi {{ contact.NOMBRE }},
 
 People picture superyachts as floating hotels. They are, but below deck there are generators, watermakers, stabilisers, HVAC, satellite networks, fire-fighting systems and, more and more, hybrid propulsion.
 
@@ -64,7 +64,7 @@ Hugo
 **Subject:** The 3 mistakes almost everyone makes looking for their first yacht job
 **Preheader:** None of them is about experience.
 
-Hi {{ contact.FIRSTNAME }},
+Hi {{ contact.NOMBRE }},
 
 1. **The CV.** Two pages, no professional photo, certificates buried at the bottom. Captains spend seconds on each CV.
 2. **Interview English.** It doesn't need to be perfect, but you must answer the 10 questions you'll always be asked with confidence.
@@ -81,7 +81,7 @@ Hugo
 **Subject:** Olga is an engineer. Today she works on a superyacht.
 **Preheader:** A one-minute video worth more than any email of mine.
 
-Hi {{ contact.FIRSTNAME }},
+Hi {{ contact.NOMBRE }},
 
 Today I'll let them talk (videos in Spanish):
 
@@ -102,7 +102,7 @@ Hugo
 **Subject:** Group mentoring until you're on board: €59/month
 **Preheader:** Groups of 3-4 people from the same department. Cancel when you get hired.
 
-Ahoy {{ contact.FIRSTNAME }}!
+Ahoy {{ contact.NOMBRE }}!
 
 I've opened online group mentoring to support you until you get on board: small groups (3-4 people max, same department), €59/month, on specific topics such as:
 
@@ -129,7 +129,7 @@ Hugo
 **Subject:** Shall I help you get on board this season?
 **Preheader:** Mentoring groups are formed at the start of each month.
 
-Hi {{ contact.FIRSTNAME }},
+Hi {{ contact.NOMBRE }},
 
 This is the last time I'll write about the mentoring (after this you'll just get the regular newsletter with tips).
 

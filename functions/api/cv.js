@@ -78,8 +78,8 @@ export async function onRequestPost({ request, env }) {
     await brevo(env, "/contacts", {
       email: data.email,
       attributes: {
-        FIRSTNAME: data.name.split(" ")[0],
-        LASTNAME: data.name.split(" ").slice(1).join(" "),
+        NOMBRE: data.name.split(" ")[0],
+        APELLIDOS: data.name.split(" ").slice(1).join(" "),
         LANGUAGE: lang,
         DEPARTMENT: "engineering",
         ROLE: data.role,
