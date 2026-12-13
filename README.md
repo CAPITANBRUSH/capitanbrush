@@ -19,18 +19,17 @@ Web sencilla ES/EN para ayudar a trabajar en superyates. Objetivos:
 
 - Proyecto conectado a este repo, rama de producción `main`.
 - Framework preset: *None*. Build command: vacío. Build output directory: `site`.
-- Variables de entorno (Settings → Environment variables), ver `lib/brevo.js`:
-  `BREVO_API_KEY` (secreta), `BREVO_LIST_ES`, `BREVO_LIST_EN`, `BREVO_LIST_ENGINEERS`,
-  `BREVO_DOI_TEMPLATE_ES`, `BREVO_DOI_TEMPLATE_EN`, `SENDER_EMAIL`, `CV_NOTIFY_EMAIL`.
-- Dominio: `capitanbrush.com` y `www.capitanbrush.com` en Custom domains (DNS en Cloudflare).
+- Variables no secretas (IDs de listas y plantillas de Brevo, remitente, email de avisos de CV) en `wrangler.toml`.
+- Secreto `BREVO_API_KEY`: en Cloudflare → Workers & Pages → capitanbrush → Settings → Variables and Secrets (tipo *Secret*, Production y Preview).
+- Dominio: `www.capitanbrush.com` en Custom domains. Los DNS siguen en GoDaddy (allí están el correo Zoho, Shopify y los subdominios del servidor): `www` es un CNAME a `capitanbrush.pages.dev` y `capitanbrush.com` redirige a `www` con el reenvío de GoDaddy.
 
 ## Brevo
 
-- Listas: Newsletter ES, Newsletter EN, Ingenieros (CV).
+- Listas: Newsletter ES (#3), Newsletter EN (#5), Ingenieros CV web (#4).
 - Atributos de contacto (texto): `NOMBRE`, `APELLIDOS` (ya existían), `DEPARTMENT`, `LANGUAGE`, `SOURCE`, `ROLE`, `EXPERIENCE`, `COUNTRY`.
-- Plantillas de doble opt-in ES/EN (con el enlace `{{ doubleoptin }}`).
+- Plantillas de doble opt-in ES (#1) y EN (#2), con el enlace `{{ doubleoptin }}`; el HTML está en `newsletter/plantillas/`.
 - Automatizaciones: "contacto añadido a lista Newsletter ES/EN" → secuencia de `newsletter/`.
-- Dominio remitente `capitanbrush.com` autenticado (registros DKIM/DMARC en Cloudflare DNS).
+- Dominio remitente `capitanbrush.com` autenticado (registros brevo-code, DKIM y DMARC en GoDaddy).
 
 ## Probar en local
 
