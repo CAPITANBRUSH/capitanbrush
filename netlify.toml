@@ -8,3 +8,19 @@
 
 [functions]
   node_bundler = "esbuild"
+
+# Enlaces cortos que usamos en redes sociales.
+[[redirects]]
+  from = "/guide"
+  to = "/#guia"
+  status = 301
+
+[[redirects]]
+  from = "/guia"
+  to = "/#guia"
+  status = 301
+
+[[redirects]]
+  from = "/en/guide"
+  to = "/en/#guide"
+  status = 301

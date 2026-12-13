@@ -22,7 +22,7 @@ Se movió desde Cloudflare Pages en diciembre de 2026 porque los bloqueos de LaL
 - Sitio conectado a este repo, rama de producción `main`. Configuración en `netlify.toml` (sin build, publica `site/`).
 - Secreto `BREVO_API_KEY`: en Netlify → Site configuration → Environment variables (marcado como secreto, scope Functions).
 - Los IDs de Brevo y los emails están en `lib/config.js`; una variable de entorno con el mismo nombre los sobrescribe.
-- Dominio: `www.capitanbrush.com`. Los DNS siguen en GoDaddy (allí están el correo Zoho, Shopify y los subdominios del servidor): `www` es un CNAME al subdominio `*.netlify.app` del sitio y `capitanbrush.com` redirige a `www` con el reenvío de GoDaddy.
+- Dominio principal: `www.capitanbrush.com`. Los DNS siguen en GoDaddy (allí están el correo Zoho, Shopify y los subdominios del servidor): `www` es un CNAME a `capitanbrush.netlify.app` y `capitanbrush.com` es un registro A a 75.2.60.5 (Netlify), que redirige el dominio sin www a `www`.
 
 ## Brevo
 
