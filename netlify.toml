@@ -1,0 +1,10 @@
+# Configuración de Netlify. La web es estática (sin build) y las funciones
+# viven en netlify/functions. La clave BREVO_API_KEY NO va aquí: se añade en
+# Netlify → Site configuration → Environment variables (marcada como secreta).
+[build]
+  publish = "site"
+  functions = "netlify/functions"
+  command = ""
+
+[functions]
+  node_bundler = "esbuild"

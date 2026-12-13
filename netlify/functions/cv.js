@@ -1,8 +1,9 @@
-// POST /api/cv  ->  recibe el CV de un ingeniero, lo envía por email con el
+// POST /api/cv  (Netlify Function)  ->  recibe el CV de un ingeniero, lo envía por email con el
 // archivo adjunto y guarda el contacto en la lista "Ingenieros" de Brevo.
 import { brevo, json, clean, isEmail, escapeHtml, subscribe } from "../../lib/brevo.js";
+import { loadEnv } from "../../lib/config.js";
 
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = 4 * 1024 * 1024; // Netlify limita el cuerpo de la petición a 6 MB
 const ALLOWED = /\.(pdf|docx?)$/i;
 
 function toBase64(buffer) {
@@ -14,7 +15,9 @@ function toBase64(buffer) {
   return btoa(binary);
 }
 
-export async function onRequestPost({ request, env }) {
+export default async function handler(request) {
+  if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
+  const env = loadEnv(process.env);
   let form;
   try {
     form = await request.formData();
@@ -97,3 +100,5 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: "upstream" }, 502);
   }
 }
+
+export const config = { path: "/api/cv" };
