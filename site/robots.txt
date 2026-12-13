@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /descargas/
+
+Sitemap: https://capitanbrush.com/sitemap.xml
