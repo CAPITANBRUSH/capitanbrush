@@ -24,3 +24,15 @@
   from = "/en/guide"
   to = "/en/#guide"
   status = 301
+
+# Enlaces antiguos que siguen en vídeos ya publicados.
+[[redirects]]
+  from = "/mentoring"
+  to = "/#mentoria"
+  status = 301
+
+# /jobs se usó en el vídeo en inglés para ingenieros.
+[[redirects]]
+  from = "/jobs"
+  to = "/en/#cv"
+  status = 301
